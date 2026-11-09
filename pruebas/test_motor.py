@@ -47,3 +47,23 @@ def test_cuarentena_y_restaurar(tmp_path):
     assert cuarentena.restaurar(identificador, carpeta, registro)
     with open(archivo, encoding="utf-8") as f:
         assert f.read() == "contenido de prueba"
+
+def test_escaneo_completo_encuentra_firma_y_heuristica(tmp_path):
+    from motor import escaner
+
+    registro = logging.getLogger("test")
+    config = {
+        "tamano_maximo_mb": 20,
+        "umbral_heuristica": 50,
+        "extensiones_script": [".php"],
+        "exclusiones": ["venv"],
+    }
+    crear(tmp_path / "malo.txt", "contenido con firma conocida")
+    crear(tmp_path / "shell.php", "<?php exit; eval(base64_decode($_POST['x'])); ?>")
+    crear(tmp_path / "index.php", "<?php echo 'Hola'; ?>")
+    lista = {firmas.calcular_sha256(tmp_path / "malo.txt"): "Prueba"}
+
+    detecciones = escaner.escanear_carpeta(str(tmp_path), lista, config, registro)
+
+    tipos = sorted(d["tipo"] for d in detecciones)
+    assert tipos == ["firma", "heuristica"]
