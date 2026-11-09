@@ -20,13 +20,15 @@ Si terminas algo, actualiza este archivo.
 | Firmas por hash | Beatriz | Hecho |
 | Heurística de scripts | Beatriz | Hecho |
 | Cuarentena cifrada | Beatriz | Hecho |
+| Escaneo con hilos en paralelo y tabla de resultados | Máximo | Hecho |
+| Consulta de hashes en VirusTotal | Máximo | Hecho |
 | Red del laboratorio - fase 1 (firewall) | Beatriz | En curso |
 | Red del laboratorio - fase 2 (servidor web Linux) | Beatriz | Pendiente |
 | Red del laboratorio - fase 3 (servidor central) | Beatriz | Pendiente |
 | Red del laboratorio - fase 4 (Kali) | Beatriz | Pendiente |
 | Red del laboratorio - fase 5 (servidor web Windows) | Todos | Pendiente |
 | Integridad de archivos | Máximo | Pendiente |
-| Vigilancia en tiempo real | Máximo | Pendiente |
+| Vigilancia en tiempo real | Máximo | En curso |
 | Análisis de logs web | Roberto | Pendiente |
 | Bloqueo de IPs | Roberto | Pendiente |
 | Procesos y persistencia | Jorge | Pendiente |
