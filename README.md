@@ -1,7 +1,15 @@
 # Centinela
 
 Motor antivirus modular en Python para servidores web Linux y Windows.
-Proyecto de TFG del Grado Superior ASIR.
+
+Proyecto de TFG del Grado Superior ASIR
+Centro Zaidín Vergeles (Granada) - Curso 2026/2027
+
+Autores:
+- Beatriz García Cogolludo
+- Máximo Sánchez Fernández
+- Roberto Serrano Velazco
+- Jorge Pello
 
 ## Qué hace (versión actual)
 
