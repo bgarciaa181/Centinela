@@ -1,4 +1,7 @@
-cryptography
-pyyaml
-psutil
-pytest
+   cryptography
+   pyyaml
+   psutil
+   pytest
+   watchdog
+   requests
+   rich
