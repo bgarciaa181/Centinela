@@ -16,7 +16,7 @@ Autores:
 - Detecta archivos por **firma** (hash SHA256 de amenazas conocidas)
 - Detecta scripts sospechosos por **heurística** (webshells, reverse shells, mineros, código ofuscado)
 - Mueve las amenazas a una **cuarentena cifrada** (AES con Fernet) y permite restaurarlas
-- Guarda todo en un **log** (`logs/centinela.log`)
+- Guarda todo en un **log** ("logs/centinela.log")
 
 ## Estructura
 
@@ -53,11 +53,11 @@ python main.py cuarentena restaurar <id>
 python -m pytest -v                                    # tests
 ```
 
-Ejemplo para un servidor real: `sudo python main.py escanear /var/www/html`
+Ejemplo para un servidor real: "sudo python main.py escanear /var/www/html"
 
 ## Aviso
 
-La clave de la cuarentena se guarda en `cuarentena/clave.key`. Si se pierde,
+La clave de la cuarentena se guarda en "cuarentena/clave.key". Si se pierde,
 los archivos en cuarentena no se pueden recuperar.
 
 Las pruebas se hacen solo con muestras inofensivas (EICAR y scripts de prueba
