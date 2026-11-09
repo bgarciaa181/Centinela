@@ -1,11 +1,10 @@
 # Módulo de heurística
-# Busca cosas sospechosas dentro de los scripts aunque no estén en la lista de firmas.
-# Cada patrón suma puntos. Si se pasa del umbral, el archivo es sospechoso.
+# Busca patrones sospechosos dentro de los scripts agregando ponderación por puntos.
 
 import math
+import os
 import re
 
-# (patrón, puntos, descripción)
 PATRONES = [
     (r"eval\s*\(", 30, "Usa eval()"),
     (r"base64_decode\s*\(", 20, "Decodifica base64"),
@@ -20,15 +19,16 @@ PATRONES = [
     (r"(stratum\+tcp|xmrig|minerd)", 50, "Referencias a minería de criptomonedas"),
 ]
 
-# Si la entropía pasa de este valor, el texto parece cifrado u ofuscado
 LIMITE_ENTROPIA = 5.5
 PUNTOS_ENTROPIA = 25
 
+# Carpetas o nombres a ignorar para evitar falsos positivos
+EXCLUIDOS = {"venv", ".venv", ".git", "__pycache__", "node_modules"}
+
 
 def calcular_entropia(datos):
-    # Entropía de Shannon: mide lo "aleatorio" que es el contenido.
-    # Texto normal: 4-5. Código ofuscado o cifrado: más de 5.5
-    if len(datos) == 0:
+    """Calcula la entropía de Shannon (medida de aleatoriedad del archivo)."""
+    if not datos:
         return 0.0
 
     contador = {}
@@ -38,29 +38,37 @@ def calcular_entropia(datos):
     entropia = 0.0
     for veces in contador.values():
         p = veces / len(datos)
-        entropia = entropia - p * math.log2(p)
+        entropia -= p * math.log2(p)
 
     return entropia
 
 
 def analizar(ruta):
-    # Devuelve (puntuacion, lista_de_motivos)
+    """Devuelve (puntuacion, lista_de_motivos). Ignora entornos y el propio motor."""
+    # Evitar analizar archivos de entornos virtuales o el propio módulo heurístico
+    partes_ruta = os.path.normpath(ruta).split(os.sep)
+    if any(ex in partes_ruta for ex in EXCLUIDOS) or ruta.endswith("heuristica.py"):
+        return 0, []
+
     puntuacion = 0
     motivos = []
 
-    with open(ruta, "rb") as f:
-        datos = f.read()
+    try:
+        with open(ruta, "rb") as f:
+            datos = f.read()
+    except (PermissionError, FileNotFoundError):
+        return 0, []
 
     texto = datos.decode("utf-8", errors="ignore")
 
     for patron, puntos, descripcion in PATRONES:
         if re.search(patron, texto, re.IGNORECASE):
-            puntuacion = puntuacion + puntos
+            puntuacion += puntos
             motivos.append(descripcion)
 
     entropia = calcular_entropia(datos)
     if entropia > LIMITE_ENTROPIA:
-        puntuacion = puntuacion + PUNTOS_ENTROPIA
-        motivos.append("Entropía alta (" + str(round(entropia, 2)) + "), parece ofuscado")
+        puntuacion += PUNTOS_ENTROPIA
+        motivos.append(f"Entropía alta ({round(entropia, 2)}), parece ofuscado/cifrado")
 
     return puntuacion, motivos
