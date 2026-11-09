@@ -2,7 +2,6 @@
 # Busca patrones sospechosos dentro de los scripts agregando ponderación por puntos.
 
 import math
-import os
 import re
 
 PATRONES = [
@@ -22,8 +21,7 @@ PATRONES = [
 LIMITE_ENTROPIA = 5.5
 PUNTOS_ENTROPIA = 25
 
-# Carpetas o nombres a ignorar para evitar falsos positivos
-EXCLUIDOS = {"venv", ".venv", ".git", "__pycache__", "node_modules"}
+# Las carpetas que no se analizan (venv, .git...) se configuran en config.yaml
 
 
 def calcular_entropia(datos):
@@ -44,12 +42,7 @@ def calcular_entropia(datos):
 
 
 def analizar(ruta):
-    """Devuelve (puntuacion, lista_de_motivos). Ignora entornos y el propio motor."""
-    # Evitar analizar archivos de entornos virtuales o el propio módulo heurístico
-    partes_ruta = os.path.normpath(ruta).split(os.sep)
-    if any(ex in partes_ruta for ex in EXCLUIDOS) or ruta.endswith("heuristica.py"):
-        return 0, []
-
+    """Devuelve (puntuacion, lista_de_motivos)."""
     puntuacion = 0
     motivos = []
 

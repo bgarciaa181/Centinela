@@ -30,3 +30,7 @@ exclusiones:
   - cuarentena
   - logs
   - .git
+  - venv
+  - .venv
+  - __pycache__
+  - node_modules
