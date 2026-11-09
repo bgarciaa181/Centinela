@@ -1,0 +1,32 @@
+# Configuración de Centinela
+# Aquí se cambian las opciones sin tocar el código.
+
+# Carpetas que usa el programa
+carpeta_cuarentena: cuarentena
+carpeta_logs: logs
+fichero_firmas: firmas/hashes.txt
+
+# Archivos más grandes que esto (en MB) no se analizan
+tamano_maximo_mb: 20
+
+# Puntuación a partir de la cual la heurística marca un archivo como sospechoso
+umbral_heuristica: 50
+
+# Extensiones que se revisan con la heurística (scripts típicos de servidor web)
+extensiones_script:
+  - .php
+  - .phtml
+  - .js
+  - .py
+  - .sh
+  - .ps1
+  - .asp
+  - .aspx
+  - .jsp
+  - .html
+
+# Rutas que nunca se analizan (para evitar falsos positivos)
+exclusiones:
+  - cuarentena
+  - logs
+  - .git
