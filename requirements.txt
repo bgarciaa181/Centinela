@@ -2,3 +2,6 @@ cryptography
 pyyaml
 psutil
 pytest
+watchdog
+requests
+rich
