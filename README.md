@@ -8,8 +8,8 @@ Centro Zaidín Vergeles (Granada) - Curso 2026/2027
 Autores:
 - Beatriz García Cogolludo
 - Máximo Sánchez Fernández
-- Roberto Serrano Velazco
-- Jorge Pello
+- Roberto Serrano Velasco
+- Jorge Pello Garzón
 
 ## Qué hace (versión actual)
 
