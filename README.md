@@ -15,8 +15,23 @@ Autores:
 
 - Detecta archivos por **firma** (hash SHA256 de amenazas conocidas)
 - Detecta scripts sospechosos por **heurística** (webshells, reverse shells, mineros, código ofuscado)
+- Escanea con **varios hilos en paralelo** y muestra los resultados en una tabla
+- Puede consultar los hashes en **VirusTotal** (opcional, con API key)
+- **Vigila una carpeta en tiempo real** y analiza los archivos nuevos o modificados
+- Genera **informes** en HTML o JSON
 - Mueve las amenazas a una **cuarentena cifrada** (AES con Fernet) y permite restaurarlas
 - Guarda todo en un **log** ("logs/centinela.log")
+
+## En desarrollo
+
+- Integridad de archivos
+- Análisis de logs de Apache/Nginx y bloqueo de IPs
+- Procesos y persistencia
+- Panel web y alertas por Telegram
+- Reglas YARA
+- Laboratorio con firewall, DMZ, servidores web y Kali
+
+La planificación con fechas y responsables está en nuestro tablero de Trello.
 
 ## Estructura
 
@@ -30,7 +45,9 @@ centinela/
 │   ├── heuristica.py    # Patrones y entropía
 │   ├── escaner.py       # Recorre carpetas
 │   ├── cuarentena.py    # Cifrado y restauración
+│   ├── vigilante.py     # Vigilancia en tiempo real
 │   └── registro.py      # Logs
+├── docs/                # Plan de trabajo y guía del laboratorio
 └── pruebas/
     ├── crear_muestras.py
     └── test_motor.py
@@ -48,6 +65,9 @@ pip install -r requirements.txt
 python pruebas/crear_muestras.py                       # crea archivos de prueba
 python main.py escanear pruebas/muestras               # solo avisa
 python main.py escanear pruebas/muestras --cuarentena  # avisa y aísla
+python main.py escanear pruebas/muestras --hilos 8     # usa 8 hilos
+python main.py escanear pruebas/muestras --reporte html  # genera un informe
+python main.py vigilar pruebas/muestras                # vigila en tiempo real
 python main.py cuarentena listar
 python main.py cuarentena restaurar <id>
 python -m pytest -v                                    # tests

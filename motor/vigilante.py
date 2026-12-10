@@ -10,16 +10,21 @@ class ManiobraVigilante(FileSystemEventHandler):
         self.config = config
         self.registro = registro
 
+    def esta_excluido(self, ruta):
+        # Mira si alguna carpeta de la ruta está en las exclusiones del config.yaml
+        partes = os.path.normpath(ruta).split(os.sep)
+        for excluida in self.config.get("exclusiones", []):
+            if excluida in partes:
+                return True
+        return False
+
     def on_created(self, event):
-        if not event.is_directory:
+        if not event.is_directory and not self.esta_excluido(event.src_path):
             print(f"[VIGILANTE] Archivo creado detectado: {event.src_path}")
             analizar_archivo_individual(event.src_path, self.lista_firmas, self.config, self.registro)
 
     def on_modified(self, event):
-        if not event.is_directory:
-            # Ignorar modificaciones de logs o la propia cuarentena
-            if "logs" in event.src_path or "cuarentena" in event.src_path:
-                return
+        if not event.is_directory and not self.esta_excluido(event.src_path):
             analizar_archivo_individual(event.src_path, self.lista_firmas, self.config, self.registro)
 
 def iniciar_monitoreo(carpeta, lista_firmas, config, registro):
