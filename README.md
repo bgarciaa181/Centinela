@@ -49,7 +49,7 @@ centinela/
 │   ├── reglas_yara.py   # Reglas YARA
 │   ├── vigilante.py     # Vigilancia en tiempo real
 │   └── registro.py      # Logs
-├── docs/                # Plan de trabajo y guía del laboratorio
+├── docs/laboratorio.md  # Guía del laboratorio
 └── pruebas/
     ├── crear_muestras.py
     └── test_motor.py
@@ -79,6 +79,13 @@ python -m pytest -v                                    # tests
 ```
 
 Ejemplo para un servidor real: "sudo python main.py escanear /var/www/html"
+
+## Cómo trabajamos
+
+- La planificación, las fechas y quién hace cada tarea están en nuestro tablero de Trello
+- Antes de empezar a trabajar: "git pull"
+- Cada uno trabaja en su rama y la junta con "main" con un Pull Request que revisa otro compañero
+- Antes de subir nada hay que pasar los tests: "python -m pytest -v"
 
 ## Aviso
 
