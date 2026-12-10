@@ -14,6 +14,7 @@ Autores:
 ## Qué hace (versión actual)
 
 - Detecta archivos por **firma** (hash SHA256 de amenazas conocidas)
+- Detecta amenazas con **reglas YARA** (webshells, reverse shells, mineros, EICAR)
 - Detecta scripts sospechosos por **heurística** (webshells, reverse shells, mineros, código ofuscado)
 - Escanea con **varios hilos en paralelo** y muestra los resultados en una tabla
 - Puede consultar los hashes en **VirusTotal** (opcional, con API key)
@@ -28,7 +29,6 @@ Autores:
 - Análisis de logs de Apache/Nginx y bloqueo de IPs
 - Procesos y persistencia
 - Panel web y alertas por Telegram
-- Reglas YARA
 - Laboratorio con firewall, DMZ, servidores web y Kali
 
 La planificación con fechas y responsables está en nuestro tablero de Trello.
@@ -40,11 +40,13 @@ centinela/
 ├── main.py              # Programa principal (línea de comandos)
 ├── config.yaml          # Configuración
 ├── firmas/hashes.txt    # Base de firmas
+├── firmas/reglas.yar    # Reglas YARA
 ├── motor/
 │   ├── firmas.py        # Hashes
 │   ├── heuristica.py    # Patrones y entropía
 │   ├── escaner.py       # Recorre carpetas
 │   ├── cuarentena.py    # Cifrado y restauración
+│   ├── reglas_yara.py   # Reglas YARA
 │   ├── vigilante.py     # Vigilancia en tiempo real
 │   └── registro.py      # Logs
 ├── docs/                # Plan de trabajo y guía del laboratorio
@@ -57,7 +59,10 @@ centinela/
 
 ```
 pip install -r requirements.txt
+pip install yara-python      # opcional, para las reglas YARA
 ```
+
+Si yara-python no está instalado, Centinela funciona igual pero sin las reglas YARA.
 
 ## Uso
 

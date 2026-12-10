@@ -5,6 +5,17 @@ import requests
 
 from motor import firmas
 from motor import heuristica
+from motor import reglas_yara
+
+# Las reglas YARA se cargan una sola vez y se guardan aquí
+_reglas_cargadas = {}
+
+
+def obtener_reglas(config):
+    fichero = config.get("reglas_yara", "firmas/reglas.yar")
+    if fichero not in _reglas_cargadas:
+        _reglas_cargadas[fichero] = reglas_yara.cargar_reglas(fichero)
+    return _reglas_cargadas[fichero]
 
 
 def consultar_virustotal(sha256, api_key):
@@ -44,7 +55,20 @@ def analizar_archivo_individual(ruta, lista_firmas, config, registro, vt_api_key
             registro.warning(f"AMENAZA [{ruta}] -> Firma: {lista_firmas[sha256]}")
             return [deteccion]
 
-        # 2. Heurística (solo en scripts)
+        # 2. Reglas YARA (si la librería está instalada)
+        coincidencias = reglas_yara.comprobar(ruta, obtener_reglas(config))
+        if coincidencias:
+            deteccion = {
+                "ruta": ruta,
+                "tipo": "yara",
+                "amenaza": coincidencias[0],
+                "puntuacion": 100,
+                "motivos": ["Regla YARA: " + ", ".join(coincidencias)],
+            }
+            registro.warning(f"AMENAZA [{ruta}] -> YARA: {', '.join(coincidencias)}")
+            return [deteccion]
+
+        # 3. Heurística (solo en scripts)
         extension = os.path.splitext(ruta)[1].lower()
         if extension not in config["extensiones_script"]:
             return []

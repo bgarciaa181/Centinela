@@ -5,6 +5,7 @@
 carpeta_cuarentena: cuarentena
 carpeta_logs: logs
 fichero_firmas: firmas/hashes.txt
+reglas_yara: firmas/reglas.yar
 
 # Archivos más grandes que esto (en MB) no se analizan
 tamano_maximo_mb: 20

@@ -67,3 +67,21 @@ def test_escaneo_completo_encuentra_firma_y_heuristica(tmp_path):
 
     tipos = sorted(d["tipo"] for d in detecciones)
     assert tipos == ["firma", "heuristica"]
+
+def test_reglas_yara_detectan_webshell(tmp_path):
+    import pytest
+    pytest.importorskip("yara")
+    from motor import reglas_yara
+
+    archivo = tmp_path / "shell.php"
+    crear(archivo, "<?php exit; eval(base64_decode($_POST['x'])); ?>")
+    reglas = reglas_yara.cargar_reglas("firmas/reglas.yar")
+    assert "Webshell_PHP" in reglas_yara.comprobar(str(archivo), reglas)
+
+
+def test_sin_yara_no_falla(tmp_path):
+    from motor import reglas_yara
+
+    archivo = tmp_path / "index.php"
+    crear(archivo, "<?php echo 'Hola'; ?>")
+    assert reglas_yara.comprobar(str(archivo), None) == []
