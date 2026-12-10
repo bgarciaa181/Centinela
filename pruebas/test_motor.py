@@ -57,6 +57,7 @@ def test_escaneo_completo_encuentra_firma_y_heuristica(tmp_path):
         "umbral_heuristica": 50,
         "extensiones_script": [".php"],
         "exclusiones": ["venv"],
+        "reglas_yara": "no_existe.yar",  # sin YARA, para probar firma y heurística
     }
     crear(tmp_path / "malo.txt", "contenido con firma conocida")
     crear(tmp_path / "shell.php", "<?php exit; eval(base64_decode($_POST['x'])); ?>")
